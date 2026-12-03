@@ -579,67 +579,67 @@ C {devices/lab_pin.sym} 1030 -310 0 0 {name=p24 sig_type=std_logic lab=VGND}
 C {devices/lab_pin.sym} 1030 -30 0 0 {name=p25 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 1030 -10 0 0 {name=p26 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 1030 150 0 0 {name=p27 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -2570 0 0 {name=x10[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -2570 0 0 {name=x10[6:1]}
 C {devices/lab_pin.sym} 2360 -2610 0 1 {name=p28 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -2590 0 1 {name=p29 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -2530 0 1 {name=p30 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -2410 0 0 {name=x11[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -2410 0 0 {name=x11[6:1]}
 C {devices/lab_pin.sym} 2360 -2450 0 1 {name=p31 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -2430 0 1 {name=p32 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -2370 0 1 {name=p33 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -2250 0 0 {name=x12[3:1]}
+C {mosbius_asw_3v3.sym} 2180 -2250 0 0 {name=x12[3:1]}
 C {devices/lab_pin.sym} 2360 -2290 0 1 {name=p34 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -2270 0 1 {name=p35 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -2210 0 1 {name=p36 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -2090 0 0 {name=x13[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -2090 0 0 {name=x13[6:1]}
 C {devices/lab_pin.sym} 2360 -2130 0 1 {name=p37 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -2110 0 1 {name=p38 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -2050 0 1 {name=p39 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1930 0 0 {name=x14[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -1930 0 0 {name=x14[6:1]}
 C {devices/lab_pin.sym} 2360 -1970 0 1 {name=p40 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1950 0 1 {name=p41 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1890 0 1 {name=p42 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1770 0 0 {name=x15[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -1770 0 0 {name=x15[6:1]}
 C {devices/lab_pin.sym} 2360 -1810 0 1 {name=p43 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1790 0 1 {name=p44 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1730 0 1 {name=p45 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1610 0 0 {name=x16[3:1]}
+C {mosbius_asw_3v3.sym} 2180 -1610 0 0 {name=x16[3:1]}
 C {devices/lab_pin.sym} 2360 -1650 0 1 {name=p46 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1630 0 1 {name=p47 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1570 0 1 {name=p48 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1450 0 0 {name=x17[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -1450 0 0 {name=x17[6:1]}
 C {devices/lab_pin.sym} 2360 -1490 0 1 {name=p49 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1470 0 1 {name=p50 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1410 0 1 {name=p51 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1290 0 0 {name=x18[3:1]}
+C {mosbius_asw_3v3.sym} 2180 -1290 0 0 {name=x18[3:1]}
 C {devices/lab_pin.sym} 2360 -1330 0 1 {name=p52 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1310 0 1 {name=p53 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1250 0 1 {name=p54 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -1130 0 0 {name=x19[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -1130 0 0 {name=x19[6:1]}
 C {devices/lab_pin.sym} 2360 -1170 0 1 {name=p55 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -1150 0 1 {name=p56 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -1090 0 1 {name=p57 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -970 0 0 {name=x20[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -970 0 0 {name=x20[6:1]}
 C {devices/lab_pin.sym} 2360 -1010 0 1 {name=p58 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -990 0 1 {name=p59 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -930 0 1 {name=p60 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -810 0 0 {name=x21[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -810 0 0 {name=x21[6:1]}
 C {devices/lab_pin.sym} 2360 -850 0 1 {name=p61 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -830 0 1 {name=p62 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -770 0 1 {name=p63 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -650 0 0 {name=x22[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -650 0 0 {name=x22[6:1]}
 C {devices/lab_pin.sym} 2360 -690 0 1 {name=p64 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -670 0 1 {name=p65 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -610 0 1 {name=p66 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -490 0 0 {name=x23[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -490 0 0 {name=x23[6:1]}
 C {devices/lab_pin.sym} 2360 -530 0 1 {name=p67 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -510 0 1 {name=p68 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -450 0 1 {name=p69 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -330 0 0 {name=x24[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -330 0 0 {name=x24[6:1]}
 C {devices/lab_pin.sym} 2360 -370 0 1 {name=p70 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -350 0 1 {name=p71 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -290 0 1 {name=p72 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 2180 -170 0 0 {name=x25[6:1]}
+C {mosbius_asw_3v3.sym} 2180 -170 0 0 {name=x25[6:1]}
 C {devices/lab_pin.sym} 2360 -210 0 1 {name=p73 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 2360 -190 0 1 {name=p74 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 2360 -130 0 1 {name=p75 sig_type=std_logic lab=VGND}
@@ -709,55 +709,55 @@ C {devices/ipin.sym} 1950 -690 0 0 {name=p186 lab=cfga_nfeta_s[6:1]}
 C {devices/ipin.sym} 1950 -530 0 0 {name=p187 lab=cfga_pfeta_d[6:1]}
 C {devices/ipin.sym} 1950 -370 0 0 {name=p188 lab=cfga_pfeta_g[6:1]}
 C {devices/ipin.sym} 1950 -210 0 0 {name=p189 lab=cfga_pfeta_s[6:1]}
-C {tt_asw_3v3.sym} 3680 -2230 0 0 {name=x28[3:1]}
+C {mosbius_asw_3v3.sym} 3680 -2230 0 0 {name=x28[3:1]}
 C {devices/lab_pin.sym} 3860 -2270 0 1 {name=p82 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -2250 0 1 {name=p83 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -2190 0 1 {name=p84 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1910 0 0 {name=x30[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -1910 0 0 {name=x30[6:1]}
 C {devices/lab_pin.sym} 3860 -1950 0 1 {name=p88 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1930 0 1 {name=p89 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1870 0 1 {name=p90 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1750 0 0 {name=x31[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -1750 0 0 {name=x31[6:1]}
 C {devices/lab_pin.sym} 3860 -1790 0 1 {name=p91 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1770 0 1 {name=p92 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1710 0 1 {name=p93 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1590 0 0 {name=x32[3:1]}
+C {mosbius_asw_3v3.sym} 3680 -1590 0 0 {name=x32[3:1]}
 C {devices/lab_pin.sym} 3860 -1630 0 1 {name=p94 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1610 0 1 {name=p95 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1550 0 1 {name=p96 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1430 0 0 {name=x33[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -1430 0 0 {name=x33[6:1]}
 C {devices/lab_pin.sym} 3860 -1470 0 1 {name=p97 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1450 0 1 {name=p98 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1390 0 1 {name=p99 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1270 0 0 {name=x34[3:1]}
+C {mosbius_asw_3v3.sym} 3680 -1270 0 0 {name=x34[3:1]}
 C {devices/lab_pin.sym} 3860 -1310 0 1 {name=p100 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1290 0 1 {name=p101 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1230 0 1 {name=p102 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -1110 0 0 {name=x35[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -1110 0 0 {name=x35[6:1]}
 C {devices/lab_pin.sym} 3860 -1150 0 1 {name=p103 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -1130 0 1 {name=p104 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -1070 0 1 {name=p105 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -950 0 0 {name=x36[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -950 0 0 {name=x36[6:1]}
 C {devices/lab_pin.sym} 3860 -990 0 1 {name=p106 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -970 0 1 {name=p107 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -910 0 1 {name=p108 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -790 0 0 {name=x37[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -790 0 0 {name=x37[6:1]}
 C {devices/lab_pin.sym} 3860 -830 0 1 {name=p117 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -810 0 1 {name=p120 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -750 0 1 {name=p122 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -630 0 0 {name=x38[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -630 0 0 {name=x38[6:1]}
 C {devices/lab_pin.sym} 3860 -670 0 1 {name=p128 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -650 0 1 {name=p130 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -590 0 1 {name=p136 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -470 0 0 {name=x39[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -470 0 0 {name=x39[6:1]}
 C {devices/lab_pin.sym} 3860 -510 0 1 {name=p138 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -490 0 1 {name=p139 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -430 0 1 {name=p140 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -310 0 0 {name=x40[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -310 0 0 {name=x40[6:1]}
 C {devices/lab_pin.sym} 3860 -350 0 1 {name=p150 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -330 0 1 {name=p151 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -270 0 1 {name=p152 sig_type=std_logic lab=VGND}
-C {tt_asw_3v3.sym} 3680 -150 0 0 {name=x41[6:1]}
+C {mosbius_asw_3v3.sym} 3680 -150 0 0 {name=x41[6:1]}
 C {devices/lab_pin.sym} 3860 -190 0 1 {name=p159 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3860 -170 0 1 {name=p160 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3860 -110 0 1 {name=p161 sig_type=std_logic lab=VGND}
@@ -801,7 +801,7 @@ C {devices/lab_pin.sym} 310 -870 0 0 {name=p79 sig_type=std_logic lab=ibias}
 C {devices/lab_pin.sym} 580 -1480 0 1 {name=p80 sig_type=std_logic lab=ibias_p}
 C {devices/lab_pin.sym} 1030 -1460 0 0 {name=p81 sig_type=std_logic lab=ibias_p}
 C {devices/lab_pin.sym} 1030 -870 0 0 {name=p85 sig_type=std_logic lab=ibias_p}
-C {tt_asw_3v3.sym} 3030 450 0 0 {name=x42[6:1]}
+C {mosbius_asw_3v3.sym} 3030 450 0 0 {name=x42[6:1]}
 C {devices/lab_pin.sym} 3210 410 0 1 {name=p86 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3210 430 0 1 {name=p87 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3210 490 0 1 {name=p162 sig_type=std_logic lab=VGND}
@@ -839,7 +839,7 @@ C {nmos_prog.sym} 110 -410 0 0 {name=x6}
 C {nmos_prog.sym} 110 50 0 0 {name=x7}
 C {pmos_prog.sym} 1160 -420 0 0 {name=x8}
 C {pmos_prog.sym} 1160 40 0 0 {name=x9}
-C {tt_asw_3v3.sym} 3030 590 0 0 {name=x1[5:1]}
+C {mosbius_asw_3v3.sym} 3030 590 0 0 {name=x1[5:1]}
 C {devices/lab_pin.sym} 3210 550 0 1 {name=p243 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} 3210 570 0 1 {name=p244 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 3210 630 0 1 {name=p245 sig_type=std_logic lab=VGND}

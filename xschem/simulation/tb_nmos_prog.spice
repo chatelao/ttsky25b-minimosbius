@@ -1,34 +1,19 @@
-** sch_path: /foss/designs/ttsky25a_minimosbius/xschem/tb_nmos_prog.sch
+** sch_path: /work/xschem/tb_nmos_prog.sch
 **.subckt tb_nmos_prog
 x1 VAPWR VDPWR net2 VG VS ctrl_source ctrl_width[1] ctrl_width[0] GND nmos_prog
 VAPWR VAPWR GND 3.3
-.save i(vapwr)
-VDPWR VDPWR GND 1.8
-.save i(vdpwr)
-VCW1 ctrl_width[1] GND 1.8
-.save i(vcw1)
-VCW0 ctrl_width[0] GND 1.8
-.save i(vcw0)
-VCS ctrl_source GND 1.8
-.save i(vcs)
+VDPWR VDPWR GND 1.2
+VCW1 ctrl_width[1] GND 1.2
+VCW0 ctrl_width[0] GND 1.2
+VCS ctrl_source GND 1.2
 VD VD GND 3.3
-.save i(vd)
 VG VG GND 0
-.save i(vg)
 VS net1 GND 0
-.save i(vs)
 VS_EN net3 GND 0
-.save i(vs_en)
 S1 VS net1 net3 GND switch
-XM1 net6 VG GND GND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=10 nf=2 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
-XM2 net5 VG GND GND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=20 nf=4 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
-XM3 net4 VG GND GND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=40 nf=8 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
+XM1 net6 VG GND GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
+XM2 net5 VG GND GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+XM3 net4 VG GND GND sg13_hv_nmos w=40u l=0.5u ng=8 m=1 mm_ok=1
 Vmeas_1x VD net6 0
 .save i(vmeas_1x)
 Vmeas_DUT VD net2 0
@@ -37,19 +22,16 @@ Vmeas_2x VD net5 0
 .save i(vmeas_2x)
 Vmeas_4x VD net4 0
 .save i(vmeas_4x)
-XM4 net7 VG GND GND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=30 nf=6 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
+XM4 net7 VG GND GND sg13_hv_nmos w=30u l=0.5u ng=6 m=1 mm_ok=1
 Vmeas_3x VD net7 0
 .save i(vmeas_3x)
 **** begin user architecture code
 
-.param mc_mm_switch=0
-.param mc_pr_switch=0
-.include /foss/pdks/sky130A/libs.tech/ngspice/corners/tt.spice
-.include /foss/pdks/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical.spice
-.include /foss/pdks/sky130A/libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice
-.include /foss/pdks/sky130A/libs.tech/ngspice/corners/tt/specialized_cells.spice
+
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+
 
 
 
@@ -90,8 +72,8 @@ Vmeas_3x VD net7 0
 **.ends
 
 * expanding   symbol:  nmos_prog.sym # of pins=8
-** sym_path: /foss/designs/ttsky25a_minimosbius/xschem/nmos_prog.sym
-** sch_path: /foss/designs/ttsky25a_minimosbius/xschem/nmos_prog.sch
+** sym_path: /work/xschem/nmos_prog.sym
+** sch_path: /work/xschem/nmos_prog.sch
 .subckt nmos_prog VAPWR VDPWR Vd Vg Vs ctrl_source ctrl_width[1] ctrl_width[0] GND
 *.ipin ctrl_width[1],ctrl_width[0]
 *.iopin Vs
@@ -101,73 +83,56 @@ Vmeas_3x VD net7 0
 *.iopin VDPWR
 *.iopin GND
 *.ipin ctrl_source
-XM1 Vd Vg Vs Vs sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=10 nf=2 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
-XM2 Vd_1x Vg Vs Vs sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=10 nf=2 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
-XM3 Vd_2x Vg Vs Vs sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=20 nf=4 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W'
-+ sa=0 sb=0 sd=0 mult=1 m=1
-x1 GND VDPWR VAPWR ctrl_width[0] Vd_1x Vd tt_asw_3v3
-x2 GND VDPWR VAPWR ctrl_width[1] Vd_2x Vd tt_asw_3v3
-x3 GND VDPWR VAPWR ctrl_source Vs GND tt_asw_3v3
+XM1 Vd Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
+XM2 Vd_1x Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
+XM3 Vd_2x Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+x1 GND VDPWR VAPWR ctrl_width[0] Vd_1x Vd mosbius_asw_3v3
+x2 GND VDPWR VAPWR ctrl_width[1] Vd_2x Vd mosbius_asw_3v3
+x3 GND VDPWR VAPWR ctrl_source Vs GND mosbius_asw_3v3
+XM4 Vs Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
 .ends
 
 
-* expanding   symbol:  tt_asw_3v3.sym # of pins=6
-** sym_path: /foss/designs/ttsky25a_minimosbius/xschem/tt_asw_3v3.sym
-** sch_path: /foss/designs/ttsky25a_minimosbius/xschem/tt_asw_3v3.sch
-.subckt tt_asw_3v3 VGND VDPWR VAPWR ctrl mod bus
-*.iopin mod
-*.iopin bus
+* expanding   symbol:  mosbius_asw_3v3.sym # of pins=6
+** sym_path: /work/xschem/mosbius_asw_3v3.sym
+** sch_path: /work/xschem/mosbius_asw_3v3.sch
+.subckt mosbius_asw_3v3 VGND VDPWR VAPWR ctrl mod bus
 *.ipin ctrl
-*.iopin VGND
 *.iopin VDPWR
+*.iopin VGND
+*.iopin mod
 *.iopin VAPWR
-XM1 tgon_n net2 VAPWR VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM2 tgon_n net2 VGND VGND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM3 tgon net1 VAPWR VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.84 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM4 tgon net1 VGND VGND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM5 bus tgon_n mod VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=180 nf=18 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM6 bus tgon mod VGND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=60 nf=12 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM7 ctrl_n ctrl VGND VGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM8 ctrl_n ctrl VDPWR VDPWR sky130_fd_pr__pfet_01v8_hvt L=0.15 W=1 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM9 net1 ctrl VGND VGND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM10 net2 ctrl_n VGND VGND sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM11 net1 net2 net3 VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM12 net2 net1 net4 VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM13 net3 net1 VAPWR VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM14 net4 net2 VAPWR VAPWR sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=0.42 nf=1 ad='int((nf+1)/2) * W/nf * 0.29'
-+ as='int((nf+2)/2) * W/nf * 0.29' pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)'
-+ nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+*.iopin bus
+x1 VGND VDPWR VAPWR ctrl tgon_p tgon_n lv2hv
+XM1 mod tgon_n bus VAPWR sg13_hv_pmos w=60u l=0.40u ng=6 m=1 mm_ok=1
+XM2 bus tgon_p mod VGND sg13_hv_nmos w=24u l=0.45u ng=4 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  lv2hv.sym # of pins=6
+** sym_path: /work/xschem/lv2hv.sym
+** sch_path: /work/xschem/lv2hv.sch
+.subckt lv2hv VGND VDPWR VAPWR in out_p out_n
+*.iopin VAPWR
+*.iopin VGND
+*.ipin in
+*.iopin VDPWR
+*.opin out_p
+*.opin out_n
+XM1 in_n in VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1 m=1 mm_ok=1
+XM2 in_n in VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1 m=1 mm_ok=1
+XM11 in_p in_n VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1 m=1 mm_ok=1
+XM12 in_p in_n VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1 m=1 mm_ok=1
+XM3 i_n in_p VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2 m=1 mm_ok=1
+XM4 i_p in_n VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2 m=1 mm_ok=1
+XM5 i_n i_p net2 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
+XM6 i_p i_n net1 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
+XM7 out_p i_n VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1 m=1 mm_ok=1
+XM8 out_p i_n VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2 m=1 mm_ok=1
+XM9 out_n i_p VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1 m=1 mm_ok=1
+XM10 out_n i_p VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2 m=1 mm_ok=1
+XM13 net2 i_n VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
+XM14 net1 i_p VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
 .ends
 
 .GLOBAL GND

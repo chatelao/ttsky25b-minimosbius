@@ -48,7 +48,7 @@ lab=#net1}
 N -60 -220 -60 -120 {
 lab=Ibias}
 C {devices/vsource.sym} -260 -90 0 0 {name=VAPWR value=3.3}
-C {devices/vsource.sym} -180 -90 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} -180 -90 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} -260 -60 0 0 {name=l1 lab=GND}
 C {devices/gnd.sym} -180 -60 0 0 {name=l2 lab=GND}
 C {devices/gnd.sym} 110 -60 0 0 {name=l3 lab=GND}
@@ -60,22 +60,26 @@ C {devices/lab_pin.sym} -260 -300 0 0 {name=p1 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} -180 -280 0 0 {name=p2 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 540 -230 0 1 {name=p5 sig_type=std_logic lab=VOUT1}
 C {devices/lab_pin.sym} 460 -210 0 1 {name=p6 sig_type=std_logic lab=VOUT2}
-C {devices/vsource.sym} -160 190 0 0 {name=VC1_1 value=1.8}
+C {devices/vsource.sym} -160 190 0 0 {name=VC1_1 value=1.2}
 C {devices/gnd.sym} -160 220 0 0 {name=l9 lab=GND}
-C {devices/vsource.sym} -60 190 0 0 {name=VC1_0 value=1.8}
+C {devices/vsource.sym} -60 190 0 0 {name=VC1_0 value=1.2}
 C {devices/gnd.sym} -60 220 0 0 {name=l10 lab=GND}
 C {devices/lab_pin.sym} -60 -220 0 0 {name=p7 sig_type=std_logic lab=Ibias}
 C {devices/lab_pin.sym} -160 140 3 1 {name=p9 sig_type=std_logic lab=ictrl_1[1]}
 C {devices/lab_pin.sym} -60 140 3 1 {name=p10 sig_type=std_logic lab=ictrl_1[0]}
-C {devices/vsource.sym} -160 430 0 0 {name=VC2_1 value=1.8}
+C {devices/vsource.sym} -160 430 0 0 {name=VC2_1 value=1.2}
 C {devices/gnd.sym} -160 460 0 0 {name=l12 lab=GND}
-C {devices/vsource.sym} -60 430 0 0 {name=VC2_0 value=1.8}
+C {devices/vsource.sym} -60 430 0 0 {name=VC2_0 value=1.2}
 C {devices/gnd.sym} -60 460 0 0 {name=l13 lab=GND}
 C {devices/lab_pin.sym} -160 380 3 1 {name=p12 sig_type=std_logic lab=ictrl_2[1]}
 C {devices/lab_pin.sym} -60 380 3 1 {name=p13 sig_type=std_logic lab=ictrl_2[0]}
 C {devices/lab_pin.sym} 80 -160 0 0 {name=p14 sig_type=std_logic lab=ictrl_1[1:0]}
 C {devices/lab_pin.sym} 80 -140 0 0 {name=p15 sig_type=std_logic lab=ictrl_2[1:0]}
-C {sky130_fd_pr/corner.sym} 890 -480 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 890 -480 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 890 -300 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -100,12 +104,12 @@ C {devices/code_shown.sym} 890 -300 0 0 {name=NGSPICE only_toplevel=true value=
    repeat 2
       repeat 2
          dc Vout 0 3.3 0.01
-         alter vc1_0 1.8
-         alter vc2_0 1.8
+         alter vc1_0 1.2
+         alter vc2_0 1.2
       end
-      alter vc1_1 1.8
+      alter vc1_1 1.2
       alter vc1_0 0
-      alter vc2_1 1.8
+      alter vc2_1 1.2
       alter vc2_0 0
    end
    plot dc1.i(eout1) dc2.i(eout1) dc3.i(eout1) dc4.i(eout1) ; output current of idac1

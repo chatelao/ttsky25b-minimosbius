@@ -83,7 +83,7 @@ N 470 -230 470 -140 {
 lab=Vout}
 C {devices/gnd.sym} 190 -50 0 0 {name=l11 lab=GND}
 C {devices/vsource.sym} -750 340 0 0 {name=VAPWR value=3.3}
-C {devices/vsource.sym} -670 340 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} -670 340 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} -750 370 0 0 {name=l2 lab=GND}
 C {devices/gnd.sym} -670 370 0 0 {name=l3 lab=GND}
 C {devices/lab_pin.sym} -750 250 1 0 {name=p1 sig_type=std_logic lab=VAPWR}
@@ -103,9 +103,9 @@ C {devices/vsource.sym} -100 60 0 0 {name=VCM value=2}
 C {devices/gnd.sym} -100 90 0 0 {name=l5 lab=GND}
 C {devices/lab_pin.sym} 160 -140 0 0 {name=p11 sig_type=std_logic lab=ctrl_tail[1:0]}
 C {devices/lab_pin.sym} 160 -120 0 0 {name=p12 sig_type=std_logic lab=ctrl_diode}
-C {devices/vsource.sym} -750 620 0 0 {name=VCT1 value=1.8}
+C {devices/vsource.sym} -750 620 0 0 {name=VCT1 value=1.2}
 C {devices/gnd.sym} -750 650 0 0 {name=l9 lab=GND}
-C {devices/vsource.sym} -650 620 0 0 {name=VCT0 value=1.8}
+C {devices/vsource.sym} -650 620 0 0 {name=VCT0 value=1.2}
 C {devices/gnd.sym} -650 650 0 0 {name=l10 lab=GND}
 C {devices/lab_pin.sym} -750 570 3 1 {name=p13 sig_type=std_logic lab=ctrl_tail[1]}
 C {devices/lab_pin.sym} -650 570 3 1 {name=p14 sig_type=std_logic lab=ctrl_tail[0]}
@@ -118,7 +118,11 @@ m=1
 value=1T
 footprint=1206
 device=inductor}
-C {sky130_fd_pr/corner.sym} 790 -430 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 790 -430 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 790 -240 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -139,9 +143,9 @@ C {devices/code_shown.sym} 790 -240 0 0 {name=NGSPICE only_toplevel=true value=
    repeat 2
       repeat 2
          ac dec 51 10k 1G
-         alter VCT0 1.8
+         alter VCT0 1.2
       end
-      alter VCT1 1.8
+      alter VCT1 1.2
       alter VCT0 0
    end
    plot vdb(ac1.v(Vout)) vdb(ac2.v(Vout)) vdb(ac3.v(Vout)) vdb(ac4.v(Vout))

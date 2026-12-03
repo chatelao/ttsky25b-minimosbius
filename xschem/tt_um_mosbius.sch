@@ -12,24 +12,24 @@ lab=VAPWR}
 N 180 -490 320 -490 {
 lab=VDPWR}
 N 180 -410 320 -410 {
-lab=bus5,bus4,bus3,bus2,bus1
+lab=ua[4],ua[3],ua[2],ua[1],ua[0]
 bus=true}
 N 180 -370 320 -370 {
-lab=ibias}
-N -480 -400 -410 -400 {
+lab=ua[5]}
+N -480 -420 -410 -420 {
 lab=VDPWR}
-N -480 -260 -410 -260 {
+N -480 -240 -410 -240 {
 lab=VGND}
 N -250 -360 -160 -360 {bus=true
 lab=reg[195:0]}
 N -480 -360 -410 -360 {
 lab=clk}
 N -480 -340 -410 -340 {
-lab=dat_in}
+lab=ui_in[0]}
 N -480 -320 -410 -320 {
-lab=rst_n}
+lab=ui_in[2]}
 N -250 -320 -130 -320 {
-lab=dat_out}
+lab=uo_out[0]}
 N -480 -300 -410 -300 {
 lab=ena}
 N 250 -70 320 -70 {
@@ -130,25 +130,21 @@ N 680 50 750 50 {
 lab=reg[186],reg[194]}
 N 680 70 750 70 {
 lab=reg[36],reg[44]}
-N -480 -420 -410 -420 {
-lab=VDPWR}
-N -480 -240 -410 -240 {
-lab=VGND}
 C {mosbius.sym} 320 500 0 0 {name=x2}
-C {devices/iopin.sym} 180 -410 2 0 {name=p4 lab=bus5,bus4,bus3,bus2,bus1}
-C {devices/iopin.sym} 180 -370 2 0 {name=p5 lab=ibias}
-C {devices/lab_pin.sym} -480 -400 0 0 {name=p6 sig_type=std_logic lab=VDPWR}
-C {devices/lab_pin.sym} -480 -260 0 0 {name=p7 sig_type=std_logic lab=VGND}
+C {devices/iopin.sym} 180 -410 2 0 {name=p4 lab=ua[4],ua[3],ua[2],ua[1],ua[0]}
+C {devices/iopin.sym} 180 -370 2 0 {name=p5 lab=ua[5]}
+C {devices/lab_pin.sym} -480 -420 0 0 {name=p6 sig_type=std_logic lab=VDPWR}
+C {devices/lab_pin.sym} -480 -240 0 0 {name=p7 sig_type=std_logic lab=VGND}
 C {devices/lab_pin.sym} -160 -360 0 1 {name=p8 sig_type=std_logic lab=reg[195:0]}
 C {devices/ipin.sym} 180 -510 0 0 {name=p17 lab=VAPWR}
 C {devices/ipin.sym} 180 -490 0 0 {name=p2 lab=VDPWR}
 C {devices/ipin.sym} 180 480 0 0 {name=p3 lab=VGND}
 C {devices/ipin.sym} -480 -360 0 0 {name=p18 lab=clk}
-C {devices/ipin.sym} -480 -340 0 0 {name=p19 lab=dat_in}
-C {devices/ipin.sym} -480 -320 0 0 {name=p20 lab=rst_n}
-C {devices/opin.sym} -130 -320 0 0 {name=p21 lab=dat_out}
+C {devices/ipin.sym} -480 -340 0 0 {name=p19 lab=ui_in[0]}
+C {devices/ipin.sym} -480 -320 0 0 {name=p20 lab=ui_in[2]}
+C {devices/opin.sym} -130 -320 0 0 {name=p21 lab=uo_out[0]}
 C {shift_reg.sym} -330 -330 0 0 {name=x1}
-C {devices/ipin.sym} -480 -300 0 0 {name=p1 lab=enable}
+C {devices/ipin.sym} -480 -300 0 0 {name=p1 lab=ui_in[1]}
 C {devices/lab_pin.sym} 250 -70 0 0 {name=p9 sig_type=std_logic lab=reg[5:0]}
 C {devices/lab_pin.sym} 250 -50 0 0 {name=p10 sig_type=std_logic lab=reg[13:8]}
 C {devices/lab_pin.sym} 250 -30 0 0 {name=p11 sig_type=std_logic lab=reg[21:16]}
@@ -198,9 +194,17 @@ C {devices/lab_pin.sym} 750 -50 0 1 {name=p60 sig_type=std_logic lab=reg[22]}
 C {devices/lab_pin.sym} 750 -10 0 1 {name=p61 sig_type=std_logic lab=reg[14],reg[6]}
 C {devices/lab_pin.sym} 750 30 0 1 {name=p62 sig_type=std_logic lab=reg[29]}
 C {devices/lab_pin.sym} 750 70 0 1 {name=p63 sig_type=std_logic lab=reg[36],reg[44]}
-C {devices/lab_pin.sym} -480 -420 0 0 {name=p46 sig_type=std_logic lab=VDPWR}
-C {devices/lab_pin.sym} -480 -240 0 0 {name=p64 sig_type=std_logic lab=VGND}
 C {devices/code_shown.sym} -20 -800 0 0 {name=s1 only_toplevel=false value="
 *used to pass LVS
-.include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+.include /pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice
 "}
+
+C {sg13cmos5l_stdcells/sg13cmos5l_tielo.sym} -400 100 0 0 {name=xtie_uo[7:1] VDD=VDPWR VSS=VGND prefix=sg13cmos5l_ }
+C {devices/opin.sym} -340 100 0 0 {name=ptie_uo lab=uo_out[7:1]}
+N -400 100 -340 100 {lab=uo_out[7:1]}
+C {sg13cmos5l_stdcells/sg13cmos5l_tielo.sym} -400 140 0 0 {name=xtie_uio[7:0] VDD=VDPWR VSS=VGND prefix=sg13cmos5l_ }
+C {devices/opin.sym} -340 140 0 0 {name=ptie_uio lab=uio_out[7:0]}
+N -400 140 -340 140 {lab=uio_out[7:0]}
+C {sg13cmos5l_stdcells/sg13cmos5l_tielo.sym} -400 180 0 0 {name=xtie_oe[7:0] VDD=VDPWR VSS=VGND prefix=sg13cmos5l_ }
+C {devices/opin.sym} -340 180 0 0 {name=ptie_oe lab=uio_oe[7:0]}
+N -400 180 -340 180 {lab=uio_oe[7:0]}

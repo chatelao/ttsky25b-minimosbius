@@ -278,7 +278,7 @@ C {mosbius.sym} 300 -240 0 0 {name=x1}
 C {devices/vsource.sym} 100 150 0 0 {name=VAPWR value=3.3}
 C {devices/gnd.sym} 100 180 0 0 {name=l1 lab=GND}
 C {devices/lab_pin.sym} 100 100 1 0 {name=p2 sig_type=std_logic lab=VAPWR}
-C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} 200 180 0 0 {name=l2 lab=GND}
 C {devices/lab_pin.sym} 200 100 1 0 {name=p3 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 280 -1250 0 0 {name=p4 sig_type=std_logic lab=VAPWR}
@@ -304,7 +304,11 @@ m=1
 value=1T
 footprint=1206
 device=inductor}
-C {sky130_fd_pr/corner.sym} 1530 170 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 1530 170 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 1460 390 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -446,18 +450,13 @@ C {devices/lab_wire.sym} 740 -810 0 0 {name=p60 sig_type=std_logic lab=v}
 C {devices/lab_wire.sym} 740 -730 0 0 {name=p61 sig_type=std_logic lab=v}
 C {devices/lab_wire.sym} 740 -770 0 0 {name=p62 sig_type=std_logic lab=v,v}
 C {devices/lab_wire.sym} 740 -690 0 0 {name=p63 sig_type=std_logic lab=v,v}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 2300 -830 0 0 {name=M1
-L=0.5
-W=120
-nf=12
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 2300 -830 0 0 {name=M1
+l=0.5u
+w=120u
+ng=12
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 1440 -620 0 0 {name=p65 sig_type=std_logic lab=VDPWR}

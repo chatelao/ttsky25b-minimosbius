@@ -266,7 +266,7 @@ C {mosbius.sym} 300 -240 0 0 {name=x1}
 C {devices/vsource.sym} 100 150 0 0 {name=VAPWR value=3.3}
 C {devices/gnd.sym} 100 180 0 0 {name=l1 lab=GND}
 C {devices/lab_pin.sym} 100 100 1 0 {name=p2 sig_type=std_logic lab=VAPWR}
-C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} 200 180 0 0 {name=l2 lab=GND}
 C {devices/lab_pin.sym} 200 100 1 0 {name=p3 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 280 -1250 0 0 {name=p4 sig_type=std_logic lab=VAPWR}
@@ -280,7 +280,11 @@ C {devices/vsource.sym} 760 210 0 0 {name=Vd value=3.3}
 C {devices/vsource.sym} 640 210 0 0 {name=Vg value=0}
 C {devices/gnd.sym} 640 260 0 0 {name=l9 lab=GND}
 C {devices/lab_pin.sym} 760 60 1 0 {name=p10 sig_type=std_logic lab=vd}
-C {sky130_fd_pr/corner.sym} 1480 -170 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 1480 -170 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 1430 60 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -376,7 +380,7 @@ C {devices/vsource.sym} 680 570 0 0 {name=Vw1 value=0}
 C {devices/gnd.sym} 680 620 0 0 {name=l8 lab=GND}
 C {devices/lab_pin.sym} 680 520 1 0 {name=p33 sig_type=std_logic lab=ctrl_nfeta_width[1]}
 C {devices/gnd.sym} 760 620 0 0 {name=l11 lab=GND}
-C {devices/vsource.sym} 840 570 0 0 {name=Vs value=1.8}
+C {devices/vsource.sym} 840 570 0 0 {name=Vs value=1.2}
 C {devices/gnd.sym} 840 620 0 0 {name=l12 lab=GND}
 C {devices/lab_pin.sym} 760 520 1 0 {name=p32 sig_type=std_logic lab=ctrl_nfeta_width[0]}
 C {devices/lab_pin.sym} 840 520 1 0 {name=p34 sig_type=std_logic lab=ctrl_nfeta_source}
@@ -389,50 +393,35 @@ footprint=1206
 device=resistor
 m=1}
 C {devices/gnd.sym} 1400 -790 1 0 {name=l13 lab=GND}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 2300 -780 0 0 {name=M1
-L=0.5
-W=10
-nf=2
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2300 -780 0 0 {name=M1
+l=0.5u
+w=10u
+ng=2
+m=1
+mm_ok=1
+model=sg13_hv_nmos
 spiceprefix=X
 }
 C {devices/gnd.sym} 2320 -680 0 0 {name=l14 lab=GND}
 C {devices/lab_pin.sym} 2240 -780 2 1 {name=p36 sig_type=std_logic lab=vg}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 2540 -780 0 0 {name=M2
-L=0.5
-W=20
-nf=4
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2540 -780 0 0 {name=M2
+l=0.5u
+w=20u
+ng=4
+m=1
+mm_ok=1
+model=sg13_hv_nmos
 spiceprefix=X
 }
 C {devices/gnd.sym} 2560 -680 0 0 {name=l15 lab=GND}
 C {devices/lab_pin.sym} 2480 -780 2 1 {name=p37 sig_type=std_logic lab=vg}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 3000 -780 0 0 {name=M3
-L=0.5
-W=40
-nf=8
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 3000 -780 0 0 {name=M3
+l=0.5u
+w=40u
+ng=8
+m=1
+mm_ok=1
+model=sg13_hv_nmos
 spiceprefix=X
 }
 C {devices/gnd.sym} 3020 -680 0 0 {name=l16 lab=GND}
@@ -441,18 +430,13 @@ C {devices/ammeter.sym} 2320 -870 0 0 {name=Vmeas_1x}
 C {devices/ammeter.sym} 2560 -870 0 0 {name=Vmeas_2x}
 C {devices/ammeter.sym} 3020 -870 0 0 {name=Vmeas_4x}
 C {devices/lab_pin.sym} 2320 -960 2 1 {name=p52 sig_type=std_logic lab=vd_ideal}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 2760 -780 0 0 {name=M4
-L=0.5
-W=30
-nf=6
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2760 -780 0 0 {name=M4
+l=0.5u
+w=30u
+ng=6
+m=1
+mm_ok=1
+model=sg13_hv_nmos
 spiceprefix=X
 }
 C {devices/gnd.sym} 2780 -680 0 0 {name=l17 lab=GND}

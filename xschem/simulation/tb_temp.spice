@@ -1,0 +1,115 @@
+** sch_path: /work/xschem/tb_temp.sch
+**.subckt tb_temp
+V1 clk GND PULSE 0 1.2 50n 100p 100p 50n 100n
+x1[7] clk reg[6] rstb VGND VGND VDPWR VDPWR reg[7] dff
+x1[6] clk reg[5] rstb VGND VGND VDPWR VDPWR reg[6] dff
+x1[5] clk reg[4] rstb VGND VGND VDPWR VDPWR reg[5] dff
+x1[4] clk reg[3] rstb VGND VGND VDPWR VDPWR reg[4] dff
+x1[3] clk reg[2] rstb VGND VGND VDPWR VDPWR reg[3] dff
+x1[2] clk reg[1] rstb VGND VGND VDPWR VDPWR reg[2] dff
+x1[1] clk reg[0] rstb VGND VGND VDPWR VDPWR reg[1] dff
+x1[0] clk data_in rstb VGND VGND VDPWR VDPWR reg[0] dff
+V2 VDPWR GND 1.2
+R1 data_in VDPWR 1u
+R3 VGND GND 1u
+V3 rstb GND PULSE 1.2 0 2u 100p 100p 1u 10u
+R2[7] o7 reg[7] 1u
+R2[6] o6 reg[6] 1u
+R2[5] o5 reg[5] 1u
+R2[4] o4 reg[4] 1u
+R2[3] o3 reg[3] 1u
+R2[2] o2 reg[2] 1u
+R2[1] o1 reg[1] 1u
+R2[0] o0 reg[0] 1u
+C1[7] o7 GND 10f
+C1[6] o6 GND 10f
+C1[5] o5 GND 10f
+C1[4] o4 GND 10f
+C1[3] o3 GND 10f
+C1[2] o2 GND 10f
+C1[1] o1 GND 10f
+C1[0] o0 GND 10f
+**** begin user architecture code
+
+
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+.include /pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice
+
+
+
+
+*****************************************
+* VGS Sweep Test
+*****************************************
+* this test steps the digital control value across full range (b0 to b7)
+* and plots the current as a function of output voltage
+*****************************************
+.control
+   save all
+   set temp=27
+   tran 100p 4u
+   plot v(o7) v(o6) v(o5) v(o4) v(o3) v(o2) v(o1) v(o0)
+   plot v(rstb)
+   plot v(clk)
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  dff.sym # of pins=8
+** sym_path: /work/xschem/dff.sym
+** sch_path: /work/xschem/dff.sch
+.subckt dff CLK D RESET_B VGND VNB VPB VPWR Q
+*.ipin CLK
+*.ipin D
+*.ipin RESET_B
+*.iopin VGND
+*.iopin VNB
+*.iopin VPB
+*.iopin VPWR
+*.opin Q
+**** begin user architecture code
+
+
+X0 a_1270_413# a_1283_21# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X1 VPWR a_543_47# a_761_289# VPB sky130_fd_pr__pfet_01v8_hvt w=840000u l=150000u
+X2 VGND a_543_47# a_761_289# VNB sky130_fd_pr__nfet_01v8 w=640000u l=150000u
+X3 VGND D a_448_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X4 a_1108_47# a_193_47# a_1270_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X5 VGND a_1283_21# Q VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X6 a_1217_47# a_1283_21# VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X7 a_448_47# a_27_47# a_543_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X8 a_448_47# a_193_47# a_543_47# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X9 a_543_47# a_193_47# a_639_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X10 a_1108_47# a_27_47# a_1217_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X11 a_1462_47# a_1108_47# a_1283_21# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X12 a_543_47# a_27_47# a_651_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X13 a_805_47# RESET_B VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X14 a_761_289# a_193_47# a_1108_47# VNB sky130_fd_pr__nfet_01v8 w=360000u l=150000u
+X15 VPWR RESET_B a_651_413# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X16 VGND a_27_47# a_193_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X17 a_27_47# CLK VGND VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X18 a_27_47# CLK VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=640000u l=150000u
+X19 VPWR a_1283_21# Q VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+X20 VPWR a_27_47# a_193_47# VPB sky130_fd_pr__pfet_01v8_hvt w=640000u l=150000u
+X21 a_1283_21# a_1108_47# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X22 VGND RESET_B a_1462_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+X23 VPWR D a_448_47# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X24 a_651_413# a_761_289# VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X25 a_761_289# a_27_47# a_1108_47# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X26 VPWR RESET_B a_1283_21# VPB sky130_fd_pr__pfet_01v8_hvt w=420000u l=150000u
+X27 a_639_47# a_761_289# a_805_47# VNB sky130_fd_pr__nfet_01v8 w=420000u l=150000u
+
+
+**** end user architecture code
+**** begin user architecture code
+
+
+**** end user architecture code
+.ends
+
+.GLOBAL GND
+.end

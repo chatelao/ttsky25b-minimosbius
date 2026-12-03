@@ -63,7 +63,7 @@ N 80 -250 120 -250 {
 lab=VPWR}
 N 80 -80 120 -80 {
 lab=VGND}
-C {devices/vsource.sym} -250 -70 0 0 {name=V2 value=1.8}
+C {devices/vsource.sym} -250 -70 0 0 {name=V2 value=1.2}
 C {devices/gnd.sym} -250 -40 0 0 {name=l3 lab=GND}
 C {devices/lab_pin.sym} 80 -230 0 0 {name=p2 sig_type=std_logic lab=VPWR}
 C {devices/capa.sym} 360 -70 0 0 {name=C1[6:0]
@@ -72,18 +72,23 @@ value=10f
 footprint=1206
 device="ceramic capacitor"}
 C {devices/gnd.sym} 360 -20 0 0 {name=l2 lab=GND}
-C {devices/vsource.sym} -180 -70 0 0 {name=V1 value="PULSE 0 1.8 50n 100p 100p 50n 100n"}
+C {devices/vsource.sym} -180 -70 0 0 {name=V1 value="PULSE 0 1.2 50n 100p 100p 50n 100n"}
 C {devices/gnd.sym} -180 -40 0 0 {name=l9 lab=GND}
 C {devices/lab_wire.sym} -250 -130 0 1 {name=p5 sig_type=std_logic lab=VPWR}
 C {devices/lab_wire.sym} 300 -140 0 1 {name=p1 sig_type=std_logic lab=reg6,reg5,reg4,reg3,reg2,reg1,reg0}
 C {devices/lab_wire.sym} -180 -130 0 1 {name=p3 sig_type=std_logic lab=clk_source}
 C {devices/lab_pin.sym} 80 -200 0 0 {name=p6 sig_type=std_logic lab=clk_inv}
 C {devices/lab_pin.sym} 80 -180 0 0 {name=p7 sig_type=std_logic lab=VPWR}
-C {devices/vsource.sym} -180 80 0 0 {name=V3 value="PULSE 1.8 0 1u 100p 100p 500n 1m"}
+C {devices/vsource.sym} -180 80 0 0 {name=V3 value="PULSE 1.2 0 1u 100p 100p 500n 1m"}
 C {devices/gnd.sym} -180 110 0 0 {name=l4 lab=GND}
 C {devices/lab_wire.sym} -180 20 0 1 {name=p4 sig_type=std_logic lab=rstb}
 C {devices/lab_pin.sym} 80 -160 0 0 {name=p8 sig_type=std_logic lab=rstb}
-C {sky130_fd_pr/corner.sym} 660 -270 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 660 -270 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+.include /pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice
+"}
 C {devices/code_shown.sym} 660 -70 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -103,7 +108,7 @@ C {devices/code_shown.sym} 660 -70 0 0 {name=NGSPICE only_toplevel=true value=
    plot v(clk_source) v(clk_inv)
 .endc
 "}
-C {devices/vsource.sym} -180 210 0 0 {name=V4 value="PULSE 1.8 0 0 100p 100p 200n 2m"}
+C {devices/vsource.sym} -180 210 0 0 {name=V4 value="PULSE 1.2 0 0 100p 100p 200n 2m"}
 C {devices/gnd.sym} -180 240 0 0 {name=l5 lab=GND}
 C {devices/lab_wire.sym} -180 150 0 1 {name=p9 sig_type=std_logic lab=ena}
 C {devices/lab_pin.sym} 80 -140 0 0 {name=p10 sig_type=std_logic lab=ena}
@@ -115,8 +120,8 @@ value=10f
 footprint=1206
 device="ceramic capacitor"}
 C {devices/gnd.sym} 490 -20 0 0 {name=l11 lab=GND}
-C {sky130_stdcells/clkinv_16.sym} -210 580 0 0 {name=x2 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/clkinv_1.sym} 80 580 0 0 {name=x3 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
+C {sg13cmos5l_stdcells/sg13cmos5l_inv_16.sym} -210 580 0 0 {name=x2 VDD=VDPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_inv_1.sym} 80 580 0 0 {name=x3 VDD=VDPWR VSS=VGND prefix=sg13cmos5l_ }
 C {devices/capa.sym} 160 630 0 0 {name=C3[24:0]
 m=1
 value=10f
@@ -125,9 +130,8 @@ device="ceramic capacitor"}
 C {devices/gnd.sym} 160 680 0 0 {name=l6 lab=GND}
 C {devices/code_shown.sym} 700 410 0 0 {name=NGSPICE1 only_toplevel=true format="tcleval( @value )" value=
 "
-.include $::SKYWATER_STDCELLS/sky130_fd_sc_hd.spice
 "}
-C {devices/vsource.sym} -320 -70 0 0 {name=V5 value=1.8}
+C {devices/vsource.sym} -320 -70 0 0 {name=V5 value=1.2}
 C {devices/gnd.sym} -320 -40 0 0 {name=l7 lab=GND}
 C {devices/lab_wire.sym} -320 -130 0 1 {name=p11 sig_type=std_logic lab=VPB}
 C {devices/vsource.sym} -380 -70 0 0 {name=V6 value=0}

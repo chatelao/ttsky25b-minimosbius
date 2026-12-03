@@ -95,7 +95,11 @@ N -660 -290 -640 -290 {
 lab=GND}
 N -660 -270 -640 -270 {
 lab=GND}
-C {sky130_fd_pr/corner.sym} 660 -510 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 660 -510 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 660 -320 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -117,9 +121,9 @@ C {devices/code_shown.sym} 660 -320 0 0 {name=NGSPICE only_toplevel=true value=
    repeat 2
       repeat 2
          dc VINDIFF -1 1 0.01
-         alter VCT0 1.8
+         alter VCT0 1.2
       end
-      alter VCT1 1.8
+      alter VCT1 1.2
       alter VCT0 0
    end
    plot (dc1.i(Vmeasp)-dc1.i(Vmeasn)) (dc2.i(Vmeasp)-dc2.i(Vmeasn)) (dc3.i(Vmeasp)-dc3.i(Vmeasn)) (dc4.i(Vmeasp)-dc4.i(Vmeasn))
@@ -128,7 +132,7 @@ C {devices/code_shown.sym} 660 -320 0 0 {name=NGSPICE only_toplevel=true value=
 "}
 C {devices/gnd.sym} -110 -120 0 0 {name=l11 lab=GND}
 C {devices/vsource.sym} -890 270 0 0 {name=VAPWR value=3.3}
-C {devices/vsource.sym} -810 270 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} -810 270 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} -890 300 0 0 {name=l2 lab=GND}
 C {devices/gnd.sym} -810 300 0 0 {name=l3 lab=GND}
 C {devices/lab_pin.sym} -890 180 1 0 {name=p1 sig_type=std_logic lab=VAPWR}
@@ -148,13 +152,13 @@ C {devices/vsource.sym} -340 70 0 0 {name=VCM value=1.5}
 C {devices/gnd.sym} -340 100 0 0 {name=l5 lab=GND}
 C {devices/lab_pin.sym} -140 -210 0 0 {name=p11 sig_type=std_logic lab=ctrl_tail[1:0]}
 C {devices/lab_pin.sym} -140 -190 0 0 {name=p12 sig_type=std_logic lab=ctrl_source}
-C {devices/vsource.sym} -890 550 0 0 {name=VCT1 value=1.8}
+C {devices/vsource.sym} -890 550 0 0 {name=VCT1 value=1.2}
 C {devices/gnd.sym} -890 580 0 0 {name=l9 lab=GND}
-C {devices/vsource.sym} -790 550 0 0 {name=VCT0 value=1.8}
+C {devices/vsource.sym} -790 550 0 0 {name=VCT0 value=1.2}
 C {devices/gnd.sym} -790 580 0 0 {name=l10 lab=GND}
 C {devices/lab_pin.sym} -890 500 3 1 {name=p13 sig_type=std_logic lab=ctrl_tail[1]}
 C {devices/lab_pin.sym} -790 500 3 1 {name=p14 sig_type=std_logic lab=ctrl_tail[0]}
-C {devices/vsource.sym} -690 550 0 0 {name=VCS value=1.8}
+C {devices/vsource.sym} -690 550 0 0 {name=VCS value=1.2}
 C {devices/gnd.sym} -690 580 0 0 {name=l13 lab=GND}
 C {devices/lab_pin.sym} -690 500 3 1 {name=p15 sig_type=std_logic lab=ctrl_source}
 C {devices/vcvs.sym} -400 -30 0 0 {name=EINP value=-0.5}

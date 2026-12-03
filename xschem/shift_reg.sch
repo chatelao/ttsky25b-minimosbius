@@ -9,8 +9,6 @@ N 110 120 160 120 {
 lab=reg[195:0]}
 N 770 -220 840 -220 {
 lab=reg[7:0]}
-N 540 -180 610 -180 {
-lab=VNB}
 N 540 -220 610 -220 {
 lab=ena}
 N 540 -240 610 -240 {
@@ -21,8 +19,6 @@ N 540 -280 610 -280 {
 lab=clkb}
 N 1140 -220 1210 -220 {
 lab=reg[15:8]}
-N 910 -180 980 -180 {
-lab=VNB}
 N 910 -220 980 -220 {
 lab=ena}
 N 910 -240 980 -240 {
@@ -31,10 +27,6 @@ N 910 -280 980 -280 {
 lab=clkb}
 N 770 -260 980 -260 {
 lab=#net1}
-N 540 -310 610 -310 {
-lab=VPB}
-N 1280 -180 1350 -180 {
-lab=VNB}
 N 1280 -220 1350 -220 {
 lab=ena}
 N 1280 -240 1350 -240 {
@@ -45,8 +37,6 @@ N 1140 -260 1350 -260 {
 lab=#net2}
 N 1510 -220 1580 -220 {
 lab=reg[22:16]}
-N 1650 -180 1720 -180 {
-lab=VNB}
 N 1650 -220 1720 -220 {
 lab=ena}
 N 1650 -240 1720 -240 {
@@ -57,8 +47,6 @@ N 1510 -260 1720 -260 {
 lab=#net3}
 N 1880 -220 1950 -220 {
 lab=reg[29:23]}
-N 2020 -180 2090 -180 {
-lab=VNB}
 N 2020 -220 2090 -220 {
 lab=ena}
 N 2020 -240 2090 -240 {
@@ -301,8 +289,6 @@ N 500 920 500 1100 {
 lab=#net24}
 N 500 1100 610 1100 {
 lab=#net24}
-N 2390 1180 2460 1180 {
-lab=VNB}
 N 2390 1140 2460 1140 {
 lab=ena}
 N 2390 1120 2460 1120 {
@@ -425,112 +411,6 @@ N 2020 1200 2090 1200 {
 lab=VGND}
 N 2390 1200 2460 1200 {
 lab=VGND}
-N 910 -310 980 -310 {
-lab=VPB}
-N 1280 -310 1350 -310 {
-lab=VPB}
-N 1650 -310 1720 -310 {
-lab=VPB}
-N 2020 -310 2090 -310 {
-lab=VPB}
-N 540 30 610 30 {
-lab=VPB}
-N 910 30 980 30 {
-lab=VPB}
-N 1280 30 1350 30 {
-lab=VPB}
-N 1650 30 1720 30 {
-lab=VPB}
-N 2020 30 2090 30 {
-lab=VPB}
-N 540 370 610 370 {
-lab=VPB}
-N 910 370 980 370 {
-lab=VPB}
-N 1280 370 1350 370 {
-lab=VPB}
-N 1650 370 1720 370 {
-lab=VPB}
-N 2020 370 2090 370 {
-lab=VPB}
-N 540 710 610 710 {
-lab=VPB}
-N 910 710 980 710 {
-lab=VPB}
-N 1280 710 1350 710 {
-lab=VPB}
-N 1650 710 1720 710 {
-lab=VPB}
-N 2020 710 2090 710 {
-lab=VPB}
-N 540 1050 610 1050 {
-lab=VPB}
-N 910 1050 980 1050 {
-lab=VPB}
-N 1280 1050 1350 1050 {
-lab=VPB}
-N 1650 1050 1720 1050 {
-lab=VPB}
-N 2020 1050 2090 1050 {
-lab=VPB}
-N 540 -180 610 -180 {
-lab=VNB}
-N 910 -180 980 -180 {
-lab=VNB}
-N 1280 -180 1350 -180 {
-lab=VNB}
-N 1650 -180 1720 -180 {
-lab=VNB}
-N 2020 -180 2090 -180 {
-lab=VNB}
-N 540 160 610 160 {
-lab=VNB}
-N 910 160 980 160 {
-lab=VNB}
-N 1280 160 1350 160 {
-lab=VNB}
-N 1650 160 1720 160 {
-lab=VNB}
-N 2020 160 2090 160 {
-lab=VNB}
-N 540 500 610 500 {
-lab=VNB}
-N 910 500 980 500 {
-lab=VNB}
-N 1280 500 1350 500 {
-lab=VNB}
-N 1650 500 1720 500 {
-lab=VNB}
-N 2020 500 2090 500 {
-lab=VNB}
-N 540 840 610 840 {
-lab=VNB}
-N 910 840 980 840 {
-lab=VNB}
-N 1280 840 1350 840 {
-lab=VNB}
-N 1650 840 1720 840 {
-lab=VNB}
-N 2020 840 2090 840 {
-lab=VNB}
-N 540 1180 610 1180 {
-lab=VNB}
-N 910 1180 980 1180 {
-lab=VNB}
-N 1280 1180 1350 1180 {
-lab=VNB}
-N 1650 1180 1720 1180 {
-lab=VNB}
-N 2020 1180 2090 1180 {
-lab=VNB}
-N 2020 1050 2090 1050 {
-lab=VPB}
-N 2020 1180 2090 1180 {
-lab=VNB}
-N 2390 1050 2460 1050 {
-lab=VPB}
-N 2390 1050 2460 1050 {
-lab=VPB}
 C {devices/lab_wire.sym} 580 -260 0 0 {name=p7 sig_type=std_logic lab=dat}
 C {devices/lab_wire.sym} 580 -280 0 0 {name=p8 sig_type=std_logic lab=clkb}
 C {devices/ipin.sym} 140 -40 0 0 {name=p1 lab=clk}
@@ -727,9 +607,7 @@ C {devices/lab_wire.sym} 1320 1200 0 0 {name=p222 sig_type=std_logic lab=VGND}
 C {devices/lab_wire.sym} 1690 1200 0 0 {name=p223 sig_type=std_logic lab=VGND}
 C {devices/lab_wire.sym} 2060 1200 0 0 {name=p224 sig_type=std_logic lab=VGND}
 C {devices/lab_wire.sym} 2430 1200 0 0 {name=p225 sig_type=std_logic lab=VGND}
-C {sky130_stdcells/clkinv_16.sym} 60 390 0 0 {name=x16 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {devices/iopin.sym} 140 -130 0 1 {name=p167 lab=VPB}
-C {devices/iopin.sym} 140 40 0 1 {name=p168 lab=VNB}
+C {sg13cmos5l_stdcells/sg13cmos5l_inv_16.sym} 60 390 0 0 {name=x16 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
 C {devices/lab_wire.sym} 950 -310 0 0 {name=p17 sig_type=std_logic lab=VPB}
 C {devices/lab_wire.sym} 1320 -310 0 0 {name=p22 sig_type=std_logic lab=VPB}
 C {devices/lab_wire.sym} 1690 -310 0 0 {name=p28 sig_type=std_logic lab=VPB}

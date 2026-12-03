@@ -1,0 +1,11 @@
+timestamp 0
+version 8.3
+tech ihp-sg13cmos5l
+style ngspice()
+scale 1000 1 0.5
+resistclasses 3000000 67000 110 88 88 88 18 7000 260000 1360000
+use sg13_hv_pmos_WVMYPC test_p 1 0 3778 0 1 874
+use sg13_hv_nmos_483729 test_n 1 0 362 0 1 674
+substrate "sub!" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "test_p/sub!" "test_n/sub!" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "test_n/sub!" "sub!"

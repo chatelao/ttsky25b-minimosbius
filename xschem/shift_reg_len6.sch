@@ -113,13 +113,11 @@ C {devices/lab_pin.sym} 1160 150 0 0 {name=p53 sig_type=std_logic lab=ena}
 C {devices/opin.sym} 2380 -280 0 0 {name=p6 lab=out}
 C {devices/lab_pin.sym} 580 130 0 0 {name=p55 sig_type=std_logic lab=clkb}
 C {devices/lab_pin.sym} 730 130 2 0 {name=p56 sig_type=std_logic lab=clk}
-C {sky130_stdcells/clkinv_1.sym} 650 130 0 0 {name=x7 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/and2_1.sym} 1260 130 0 0 {name=x8[5:0] VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 670 -260 0 0 {name=x8 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 990 -260 0 0 {name=x1 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 1310 -260 0 0 {name=x2 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 1630 -260 0 0 {name=x3 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 1950 -260 0 0 {name=x4 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {sky130_stdcells/dfrtp_1.sym} 2270 -260 0 0 {name=x5 VGND=VGND VNB=VNB VPB=VPB VPWR=VPWR prefix=sky130_fd_sc_hd__ }
-C {devices/iopin.sym} 240 -280 0 1 {name=p12 lab=VPB}
-C {devices/iopin.sym} 240 -100 0 1 {name=p13 lab=VNB}
+C {sg13cmos5l_stdcells/sg13cmos5l_inv_1.sym} 650 130 0 0 {name=x7 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_and2_1.sym} 1260 130 0 0 {name=x8[5:0] VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 670 -260 0 0 {name=x8 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 990 -260 0 0 {name=x1 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 1310 -260 0 0 {name=x2 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 1630 -260 0 0 {name=x3 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 1950 -260 0 0 {name=x4 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }
+C {sg13cmos5l_stdcells/sg13cmos5l_dfrbpq_1.sym} 2270 -260 0 0 {name=x5 VDD=VPWR VSS=VGND prefix=sg13cmos5l_ }

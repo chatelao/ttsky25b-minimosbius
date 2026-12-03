@@ -148,8 +148,8 @@ N 260 140 260 230 {
 lab=itail}
 N 260 140 300 140 {
 lab=itail}
-C {tt_asw_3v3.sym} 1310 160 0 0 {name=x4}
-C {tt_asw_3v3.sym} 1310 290 0 0 {name=x5}
+C {mosbius_asw_3v3.sym} 1310 160 0 0 {name=x4}
+C {mosbius_asw_3v3.sym} 1310 290 0 0 {name=x5}
 C {devices/lab_pin.sym} 1120 120 0 0 {name=p25 sig_type=std_logic lab=ctrl_tail[0]}
 C {devices/lab_pin.sym} 1120 250 0 0 {name=p26 sig_type=std_logic lab=ctrl_tail[1]}
 C {devices/lab_pin.sym} 1500 60 1 0 {name=p28 sig_type=std_logic lab=VAPWR}
@@ -169,99 +169,69 @@ C {devices/ipin.sym} -280 -260 0 0 {name=p5 lab=inm}
 C {devices/iopin.sym} -280 -380 0 1 {name=p6 lab=outp}
 C {devices/iopin.sym} -280 -340 0 1 {name=p7 lab=outm}
 C {devices/lab_pin.sym} 420 -320 3 1 {name=p11 sig_type=std_logic lab=itail}
-C {tt_asw_3v3.sym} 1310 420 0 0 {name=x1}
+C {mosbius_asw_3v3.sym} 1310 420 0 0 {name=x1}
 C {devices/lab_pin.sym} 1120 380 0 0 {name=p12 sig_type=std_logic lab=ctrl_source}
 C {devices/lab_pin.sym} 140 -170 0 0 {name=p13 sig_type=std_logic lab=inp}
 C {devices/lab_pin.sym} 680 -170 0 1 {name=p14 sig_type=std_logic lab=inm}
 C {devices/lab_pin.sym} 240 -40 0 0 {name=p15 sig_type=std_logic lab=outp}
 C {devices/lab_pin.sym} 580 -40 0 1 {name=p16 sig_type=std_logic lab=outm}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 220 -170 0 0 {name=M3
-L=0.5
-W=120
-nf=24
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 220 -170 0 0 {name=M3
+l=0.5u
+w=120u
+ng=24
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 600 -170 0 1 {name=M4
-L=0.5
-W=120
-nf=24
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 600 -170 0 1 {name=M4
+l=0.5u
+w=120u
+ng=24
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 1100 -140 1 1 {name=p2 sig_type=std_logic lab=itail}
 C {devices/lab_pin.sym} 1280 -140 1 1 {name=p21 sig_type=std_logic lab=itail_1x}
 C {devices/lab_pin.sym} 1460 -140 1 1 {name=p22 sig_type=std_logic lab=itail_2x}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 1080 -260 0 0 {name=M1
-L=1
-W=60
-nf=12
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 1080 -260 0 0 {name=M1
+l=1u
+w=60u
+ng=12
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 1260 -260 0 0 {name=M5
-L=1
-W=60
-nf=12
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 1260 -260 0 0 {name=M5
+l=1u
+w=60u
+ng=12
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 1440 -260 0 0 {name=M7
-L=1
-W=120
-nf=24
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 1440 -260 0 0 {name=M7
+l=1u
+w=120u
+ng=24
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 1040 -230 0 0 {name=p23 sig_type=std_logic lab=vbias}
 C {devices/lab_pin.sym} 1050 -360 0 0 {name=p17 sig_type=std_logic lab=VAPWR}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 280 230 0 0 {name=M2
-L=0.5
-W=20
-nf=4
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 280 230 0 0 {name=M2
+l=0.5u
+w=20u
+ng=4
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 300 140 3 1 {name=p18 sig_type=std_logic lab=itail}

@@ -122,23 +122,27 @@ N -140 520 -140 540 {
 lab=VAPWR}
 C {devices/gnd.sym} 180 -60 0 0 {name=l1 lab=GND}
 C {devices/vsource.sym} -300 -90 0 0 {name=VAPWR value=3.3}
-C {devices/vsource.sym} -220 -90 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} -220 -90 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} -300 -60 0 0 {name=l2 lab=GND}
 C {devices/gnd.sym} -220 -60 0 0 {name=l3 lab=GND}
-C {devices/vsource.sym} -340 210 0 0 {name=VCW1 value=1.8}
+C {devices/vsource.sym} -340 210 0 0 {name=VCW1 value=1.2}
 C {devices/gnd.sym} -340 240 0 0 {name=l9 lab=GND}
-C {devices/vsource.sym} -240 210 0 0 {name=VCW0 value=1.8}
+C {devices/vsource.sym} -240 210 0 0 {name=VCW0 value=1.2}
 C {devices/gnd.sym} -240 240 0 0 {name=l10 lab=GND}
 C {devices/lab_pin.sym} -340 160 3 1 {name=p9 sig_type=std_logic lab=ctrl_width[1]}
 C {devices/lab_pin.sym} -240 160 3 1 {name=p10 sig_type=std_logic lab=ctrl_width[0]}
-C {devices/vsource.sym} -140 210 0 0 {name=VCS value=1.8}
+C {devices/vsource.sym} -140 210 0 0 {name=VCS value=1.2}
 C {devices/gnd.sym} -140 240 0 0 {name=l13 lab=GND}
 C {devices/lab_pin.sym} -140 160 3 1 {name=p13 sig_type=std_logic lab=ctrl_source}
 C {devices/lab_pin.sym} -300 -280 0 0 {name=p1 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} -220 -260 0 0 {name=p2 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 150 -150 0 0 {name=p14 sig_type=std_logic lab=ctrl_source}
 C {devices/lab_pin.sym} 150 -130 0 0 {name=p15 sig_type=std_logic lab=ctrl_width[1:0]}
-C {sky130_fd_pr/corner.sym} 690 -130 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 690 -130 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/vsource.sym} -340 490 0 0 {name=VD value=0}
 C {devices/gnd.sym} -340 520 0 0 {name=l4 lab=GND}
 C {devices/vsource.sym} -220 490 2 0 {name=VG value=0}
@@ -195,63 +199,43 @@ C {devices/ammeter.sym} 60 910 0 0 {name=Vmeas_3x}
 C {pmos_prog.sym} 280 -210 0 0 {name=x1}
 C {devices/lab_pin.sym} -400 700 0 0 {name=p12 sig_type=std_logic lab=VAPWR}
 C {devices/lab_pin.sym} -480 810 2 1 {name=p16 sig_type=std_logic lab=VG}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} -420 810 0 0 {name=M1
-L=0.5
-W=30
-nf=6
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} -420 810 0 0 {name=M1
+l=0.5u
+w=30u
+ng=6
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} -240 810 2 1 {name=p18 sig_type=std_logic lab=VG}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} -180 810 0 0 {name=M3
-L=0.5
-W=60
-nf=12
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} -180 810 0 0 {name=M3
+l=0.5u
+w=60u
+ng=12
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} -20 810 2 1 {name=p20 sig_type=std_logic lab=VG}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 40 810 0 0 {name=M6
-L=0.5
-W=90
-nf=18
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 40 810 0 0 {name=M6
+l=0.5u
+w=90u
+ng=18
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 220 810 2 1 {name=p22 sig_type=std_logic lab=VG}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 280 810 0 0 {name=M8
-L=0.5
-W=120
-nf=24
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_g5v0d10v5
+C {sg13cmos5l_pr/sg13_hv_pmos.sym} 280 810 0 0 {name=M8
+l=0.5u
+w=120u
+ng=24
+m=1
+mm_ok=1
+model=sg13_hv_pmos
 spiceprefix=X
 }
 C {devices/lab_pin.sym} -400 1000 1 1 {name=p23 sig_type=std_logic lab=VD}

@@ -1,0 +1,29 @@
+timestamp 1793109818
+version 8.3
+tech ihp-sg13cmos5l
+style ngspice()
+scale 1000 1 0.5
+resistclasses 3000000 67000 110 88 88 88 18 7000 260000 1360000
+parameters sg13_lv_nmos l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sg13_lv_pmos l=l w=w a1=as p1=ps a2=ad p2=pd
+port "out_p" 4 66 71 636 113 m1
+port "out_n" 3 494 411 636 453 m1
+port "out_n" 3 66 411 358 453 m1
+port "in" 2 404 470 448 552 m1
+port "VPWR" 1 66 178 336 346 m1
+port "VGND" 0 516 178 636 346 m1
+node "out_p" 1 207.399 66 71 m1 0 0 0 0 23940 1224 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "out_n" 2 446.794 66 411 m1 0 0 0 0 36814 1672 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "in" 0 158.513 404 470 m1 0 0 0 0 3608 252 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "VPWR" 0 10.8481 66 178 m1 0 0 0 0 45360 876 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+substrate "VGND" 0 0 516 178 m1 0 0 0 0 20160 576 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "out_p" "VPWR" 205.655
+cap "out_p" "out_n" 63.8829
+cap "out_p" "in" 0.783229
+cap "VPWR" "out_n" 384.286
+cap "VPWR" "in" 93.2635
+cap "out_n" "in" 125.085
+device msubckt sg13_lv_nmos 490 130 491 131 l=26 w=150 "VGND" "out_n" 52 0 "out_p" 150 10200,436 "VGND" 150 15900,362
+device msubckt sg13_lv_pmos 62 130 63 131 l=26 w=300 "VPWR" "out_n" 52 0 "out_p" 300 20400,736 "VPWR" 300 31800,512
+device msubckt sg13_lv_nmos 490 368 491 369 l=26 w=150 "VGND" "in" 52 0 "VGND" 150 15900,362 "out_n" 150 10200,436
+device msubckt sg13_lv_pmos 62 368 63 369 l=26 w=300 "VPWR" "in" 52 0 "VPWR" 300 31800,512 "out_n" 300 20400,736

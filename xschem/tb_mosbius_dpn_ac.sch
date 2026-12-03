@@ -256,7 +256,7 @@ C {mosbius.sym} 300 -240 0 0 {name=x1}
 C {devices/vsource.sym} 100 150 0 0 {name=VAPWR value=3.3}
 C {devices/gnd.sym} 100 180 0 0 {name=l1 lab=GND}
 C {devices/lab_pin.sym} 100 100 1 0 {name=p2 sig_type=std_logic lab=VAPWR}
-C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} 200 150 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} 200 180 0 0 {name=l2 lab=GND}
 C {devices/lab_pin.sym} 200 100 1 0 {name=p3 sig_type=std_logic lab=VDPWR}
 C {devices/lab_pin.sym} 280 -1250 0 0 {name=p4 sig_type=std_logic lab=VAPWR}
@@ -267,10 +267,14 @@ C {devices/gnd.sym} 300 180 0 0 {name=l4 lab=GND}
 C {devices/lab_pin.sym} 300 100 1 0 {name=p1 sig_type=std_logic lab=Ibias}
 C {devices/gnd.sym} 700 -640 0 0 {name=l5 lab=GND}
 C {devices/vsource.sym} 520 310 0 0 {name=VSIG value="AC 1"}
-C {devices/vsource.sym} 680 210 0 0 {name=VCM value=1.8}
+C {devices/vsource.sym} 680 210 0 0 {name=VCM value=1.2}
 C {devices/gnd.sym} 680 260 0 0 {name=l9 lab=GND}
 C {devices/lab_pin.sym} 760 60 1 0 {name=p10 sig_type=std_logic lab=vinp}
-C {sky130_fd_pr/corner.sym} 970 -300 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 970 -300 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 1230 -710 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -396,7 +400,7 @@ C {devices/lab_pin.sym} 840 90 0 1 {name=p61 sig_type=std_logic lab=vsig}
 C {devices/vsource.sym} 990 390 0 0 {name=VS1 value=0}
 C {devices/gnd.sym} 990 420 0 0 {name=l17 lab=GND}
 C {devices/lab_pin.sym} 990 340 1 0 {name=p62 sig_type=std_logic lab=vs1}
-C {devices/vsource.sym} 1090 390 0 0 {name=VS0 value=1.8}
+C {devices/vsource.sym} 1090 390 0 0 {name=VS0 value=1.2}
 C {devices/gnd.sym} 1090 420 0 0 {name=l18 lab=GND}
 C {devices/lab_pin.sym} 1090 340 1 0 {name=p63 sig_type=std_logic lab=vs0}
 C {devices/lab_wire.sym} 750 -300 0 0 {name=p64 sig_type=std_logic lab=v,v,v,v,v}

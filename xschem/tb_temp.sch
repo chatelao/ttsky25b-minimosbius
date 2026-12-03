@@ -37,10 +37,15 @@ N 960 -280 1100 -280 {
 lab=o7,o6,o5,o4,o3,o2,o1,o0}
 N 1100 -280 1100 -240 {
 lab=o7,o6,o5,o4,o3,o2,o1,o0}
-C {devices/vsource.sym} -30 70 0 0 {name=V1 value="PULSE 0 1.8 50n 100p 100p 50n 100n"}
+C {devices/vsource.sym} -30 70 0 0 {name=V1 value="PULSE 0 1.2 50n 100p 100p 50n 100n"}
 C {devices/gnd.sym} -30 100 0 0 {name=l9 lab=GND}
 C {dff.sym} 680 -260 0 0 {name=x1[7:0]}
-C {sky130_fd_pr/corner.sym} 1060 -630 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 1060 -630 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+.include /pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice
+"}
 C {devices/code_shown.sym} 660 -70 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -58,7 +63,7 @@ C {devices/code_shown.sym} 660 -70 0 0 {name=NGSPICE only_toplevel=true value=
    plot v(clk)
 .endc
 "}
-C {devices/vsource.sym} -310 0 0 0 {name=V2 value=1.8}
+C {devices/vsource.sym} -310 0 0 0 {name=V2 value=1.2}
 C {devices/gnd.sym} -310 30 0 0 {name=l3 lab=GND}
 C {devices/lab_wire.sym} 560 -340 0 0 {name=p4 sig_type=std_logic lab=VDPWR}
 C {devices/lab_wire.sym} 560 -180 0 0 {name=p5 sig_type=std_logic lab=VGND}
@@ -81,7 +86,7 @@ footprint=1206
 device=resistor
 m=1}
 C {devices/lab_wire.sym} 260 -20 0 0 {name=p11 sig_type=std_logic lab=VGND}
-C {devices/vsource.sym} -160 380 0 0 {name=V3 value="PULSE 1.8 0 2u 100p 100p 1u 10u"}
+C {devices/vsource.sym} -160 380 0 0 {name=V3 value="PULSE 1.2 0 2u 100p 100p 1u 10u"}
 C {devices/gnd.sym} -160 410 0 0 {name=l2 lab=GND}
 C {devices/lab_wire.sym} -160 310 0 1 {name=p12 sig_type=std_logic lab=rstb}
 C {devices/res.sym} 930 -280 1 0 {name=R2[7:0]

@@ -1,0 +1,7 @@
+# Project xschemrc for ihp-sg13cmos5l
+if { [info exists env(PDK_ROOT)] } {
+    source $env(PDK_ROOT)/ihp-sg13cmos5l/libs.tech/xschem/xschemrc
+} else {
+    source /pdk/ihp-sg13cmos5l/libs.tech/xschem/xschemrc
+}
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]

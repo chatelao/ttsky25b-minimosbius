@@ -80,7 +80,7 @@ lab=VIN}
 C {ota_n.sym} -50 -200 0 0 {name=x1}
 C {devices/gnd.sym} 190 -50 0 0 {name=l11 lab=GND}
 C {devices/vsource.sym} -590 340 0 0 {name=VAPWR value=3.3}
-C {devices/vsource.sym} -510 340 0 0 {name=VDPWR value=1.8}
+C {devices/vsource.sym} -510 340 0 0 {name=VDPWR value=1.2}
 C {devices/gnd.sym} -590 370 0 0 {name=l2 lab=GND}
 C {devices/gnd.sym} -510 370 0 0 {name=l3 lab=GND}
 C {devices/lab_pin.sym} -590 250 1 0 {name=p1 sig_type=std_logic lab=VAPWR}
@@ -100,13 +100,13 @@ C {devices/vsource.sym} -110 30 0 0 {name=VCM value=2}
 C {devices/gnd.sym} -110 60 0 0 {name=l5 lab=GND}
 C {devices/lab_pin.sym} 160 -140 0 0 {name=p11 sig_type=std_logic lab=ctrl_tail[1:0]}
 C {devices/lab_pin.sym} 160 -120 0 0 {name=p12 sig_type=std_logic lab=ctrl_diode}
-C {devices/vsource.sym} -590 620 0 0 {name=VCT1 value=1.8}
+C {devices/vsource.sym} -590 620 0 0 {name=VCT1 value=1.2}
 C {devices/gnd.sym} -590 650 0 0 {name=l9 lab=GND}
-C {devices/vsource.sym} -490 620 0 0 {name=VCT0 value=1.8}
+C {devices/vsource.sym} -490 620 0 0 {name=VCT0 value=1.2}
 C {devices/gnd.sym} -490 650 0 0 {name=l10 lab=GND}
 C {devices/lab_pin.sym} -590 570 3 1 {name=p13 sig_type=std_logic lab=ctrl_tail[1]}
 C {devices/lab_pin.sym} -490 570 3 1 {name=p14 sig_type=std_logic lab=ctrl_tail[0]}
-C {devices/vsource.sym} -390 620 0 0 {name=VCD value=1.8}
+C {devices/vsource.sym} -390 620 0 0 {name=VCD value=1.2}
 C {devices/gnd.sym} -390 650 0 0 {name=l13 lab=GND}
 C {devices/lab_pin.sym} -390 570 3 1 {name=p15 sig_type=std_logic lab=ctrl_diode}
 C {devices/vsource.sym} -110 -80 0 0 {name=VIN value="AC 1"}
@@ -116,7 +116,11 @@ m=1
 value=1T
 footprint=1206
 device=inductor}
-C {sky130_fd_pr/corner.sym} 790 -430 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 790 -430 0 0 {name=TT_MODELS only_toplevel=true value="
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib mos_tt
+.lib /pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib cap_typ
+"}
 C {devices/code_shown.sym} 790 -240 0 0 {name=NGSPICE only_toplevel=true value=
 "
 *****************************************
@@ -136,9 +140,9 @@ C {devices/code_shown.sym} 790 -240 0 0 {name=NGSPICE only_toplevel=true value=
    repeat 2
       repeat 2
          ac dec 51 10k 10G
-         alter VCT0 1.8
+         alter VCT0 1.2
       end
-      alter VCT1 1.8
+      alter VCT1 1.2
       alter VCT0 0
    end
    plot vdb(ac1.v(Vout)) vdb(ac2.v(Vout)) vdb(ac3.v(Vout)) vdb(ac4.v(Vout))
