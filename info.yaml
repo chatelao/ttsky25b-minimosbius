@@ -3,16 +3,16 @@ project:
   title:        "mini mosbius"      # Project title
   author:       "andrew kang"      # Your name
   discord:      "akang0845"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "a mosbius style chip in a 3x2 tt slot"      # One line description of what your project does
+  description:  "a mosbius style chip in a 2x2 tt ihp-sg13cmos5l slot"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "3x2"          # Valid values for analog projects: 1x2, 2x2
+  # How many tiles your design occupies? A single tile is about 202x156 uM.
+  tiles: "2x2"          # Valid values for analog projects: 1x2, 2x2
 
   # How many analog pins does your project use?
   analog_pins: 6        # Valid values: 0 to 6
-  uses_3v3: true       # Set to true if your project uses 3.3V (VAPWR) in addition to 1.8V (VDPWR)
+  uses_vapwr: true       # Set to true if your project uses 3.3V (VAPWR) in addition to 1.2V (VDPWR)
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_mosbius"

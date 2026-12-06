@@ -268,7 +268,7 @@ C {devices/lab_pin.sym} 1910 820 0 1 {name=p31 sig_type=std_logic lab=GND}
 C {devices/lab_pin.sym} 1510 740 0 0 {name=p32 sig_type=std_logic lab=ctrl_diode}
 C {sg13cmos5l_pr/sg13_lv_nmos.sym} 1650 1180 0 0 {name=M7
 l=0.13u
-w=0.75u
+w=0.74u
 ng=1
 m=1
 mm_ok=1
@@ -277,7 +277,7 @@ spiceprefix=X
 }
 C {sg13cmos5l_pr/sg13_lv_pmos.sym} 1650 1080 0 0 {name=M8
 l=0.13u
-w=1.5u
+w=1.12u
 ng=1
 m=1
 mm_ok=1
