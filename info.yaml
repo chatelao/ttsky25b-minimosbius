@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        "mini mosbius"      # Project title
-  author:       "andrew kang"      # Your name
-  discord:      "akang0845"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "a mosbius style chip in a 2x2 tt ihp-sg13cmos5l slot"      # One line description of what your project does
+  title:        "mini mosbius cmos"      # Project title
+  author:       "Olivier Châtelain-Gmür"      # Your name
+  discord:      "evertex"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "A mosbius style chip in a 2x2 tt ihp-sg13cmos5l slot"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
