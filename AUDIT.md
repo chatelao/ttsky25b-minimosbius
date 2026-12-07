@@ -20,7 +20,7 @@ The core electrical and physical migration from Sky130 (`ttsky25b`, `3x2`) to IH
 | Documentation Check (`tt_tool.py --check-docs`) | **PASS** | Passed with both `--pdk ihp-sg13cmos5l` and default `sky130A` |
 | Lean C-PEX `ngspice` (TT 27 °C) | **PASS** | `mosbius_asw_3v3`: `Ron_max = 131.8 Ω`; `ota_n`: `31.34 dB`, `42.11 MHz` UGB, `86.02°` PM |
 | **KLayout Antenna DRC (`antenna.drc`)** | **4 VIOLATIONS** | `Ant.b_Metal4` (2), `Ant.b_TopMetal1` (2) at `(7.77, 144.57..146.58)` — see §2.1 |
-| **GitHub Actions CI (`gds`, `precheck`, `docs`)** | **PASS** (`viewer`: Pages disabled) | `gds` (59s), `precheck` (3m27s, pinned PDK), `docs` (37s) passed; `viewer` needs GitHub Pages enabled — see §2.2 |
+| **GitHub Actions CI (`gds`, `precheck`, `viewer`, `docs`)** | **PASS** | All jobs green (`gds` 42s, `precheck` 1m50s, `viewer` 23s, `docs` 37s); live at `https://chatelao.github.io/ttsky25b-minimosbius/` — see §2.2 |
 
 Below is a prioritized audit of remaining **gaps** and **opportunities for improvement** before shuttle submission.
 
@@ -36,11 +36,11 @@ Running `/foss/pdks/ihp-sg13cmos5l/libs.tech/klayout/tech/drc/rule_decks/antenna
 - These correspond to a long `Metal4` digital input route (at the left edge of the shift-register array, `ui_in[0]` / `dat_in`) feeding a single minimum-size `sg13cmos5l_dfrbpq_1` gate without a protection diode.
 - **Improvement:** Place an `sg13cmos5l_antennanp` diode (or break the long M4 segment with a lower-metal bridge near the receiver gate) on `ui_in[0]` (and audit `clk`, `ui_in[1]`, `ui_in[2]` as well), then re-run `antenna.drc` until `0` violations remain.
 
-### 2.2 Remote GitHub Actions CI (`gds`, `precheck`, `docs` PASS; `viewer` Needs Pages Enabled)
-- **Resolved:** Workflows were enabled on the fork, `docs.yaml` was updated to pass `pdk: ihp-sg13cmos5l`, and runs on `ihp27a-cmos5l` (`add3fac`) completed with:
-  - `docs` ([run 47779660576](https://github.com/chatelao/ttsky25b-minimosbius/actions/runs/47779660576)): **PASS** (`37s`, `PDF` artifact uploaded).
-  - `gds` & `precheck` ([run 47779656252](https://github.com/chatelao/ttsky25b-minimosbius/actions/runs/47779656252)): **PASS** (`gds` `59s`, `precheck` `3m27s` on GitHub's pinned `ihp-sg13cmos5l` PDK `e73adb40...`).
-- **Remaining:** `viewer` failed at `actions/deploy-pages/v5` (`404 Not Found`) because GitHub Pages is not yet enabled on the fork (`https://github.com/chatelao/ttsky25b-minimosbius/settings/pages` -> Source: **GitHub Actions**). Once enabled, re-running `viewer` will deploy the GDS 3D viewer.
+### 2.2 Remote GitHub Actions CI (`gds`, `precheck`, `viewer`, `docs` All PASS)
+- **Resolved:**
+  - Workflows were enabled on the fork, `docs.yaml` was updated to pass `pdk: ihp-sg13cmos5l`, `ihp27a-cmos5l` was set as the repository default branch, and the `github-pages` environment branch policy was updated to allow `ihp27a-cmos5l` (replacing `main`).
+  - `docs` ([run 47779660576](https://github.com/chatelao/ttsky25b-minimosbius/actions/runs/47779660576)): **PASS** (`37s`, `PDF` datasheet artifact uploaded).
+  - `gds`, `precheck`, and `viewer` ([run 47802036842](https://github.com/chatelao/ttsky25b-minimosbius/actions/runs/47802036842)): **PASS** (`gds` `42s`, `precheck` `1m50s` on GitHub's pinned `ihp-sg13cmos5l` PDK `e73adb40...`, `viewer` `23s`), deployed live (`HTTP 200`) to `https://chatelao.github.io/ttsky25b-minimosbius/`.
 
 ### 2.3 Incomplete Post-Layout Verification Coverage
 Current post-layout simulation is limited to **TT / 27 °C capacitance-only (C-PEX)** sanity checks on 2 blocks (`mosbius_asw_3v3` and `ota_n`). Gaps:
@@ -105,9 +105,9 @@ Current post-layout simulation is limited to **TT / 27 °C capacitance-only (C-P
 | Priority | Item | Effort | Impact |
 | --- | --- | --- | --- |
 | **P0** | Fix the 4 `antenna.drc` violations (`Ant.b_Metal4` / `Ant.b_TopMetal1`) by adding antenna diode(s) on `ui_in[0]` (and check other digital inputs) | Small | Eliminates real silicon plasma-damage / foundry DRC risk |
-| **P0** | Enable GitHub Actions on fork & verify `gds`, `precheck`, `viewer`, and `docs` pass on GitHub's pinned `ihp-sg13cmos5l` PDK | Small | Confirms official Tiny Tapeout submission pipeline is green |
+| **P0 (Done)** | Enable GitHub Actions on fork, set `ihp27a-cmos5l` as default/Pages branch, & verify `gds`, `precheck`, `viewer`, and `docs` pass on GitHub's pinned `ihp-sg13cmos5l` PDK | Small | Confirmed official Tiny Tapeout submission & Pages pipeline is green |
 | **P1** | Run PVT corner C-PEX + R+C PEX on `mosbius_asw_3v3`, `ota_n`, and key analog blocks + full-chip shift-register/matrix sanity sim | Medium | Validates silicon performance across process, voltage, temperature, and bus IR/RC |
 | **P1** | Run `density.drc` locally to check for any max-density violations | Small | Prevents late shuttle-integration surprises |
 | **P1** | Commit layout generator scripts under `scripts/` and fix `/pdk/` -> `$PDK_ROOT/` in `xschem/` | Small | Makes the design reproducible and portable |
-| **P2** | Remove unused Sky130 `xschem/` files, orphaned `mag/` cells, `test/requirements.txt`, and `MIGRATION_PLAN_*.md`; fix `src/project.v` copyright header; pass `pdk: ihp-sg13cmos5l` in `docs.yaml` | Small | Clean, maintainable repository |
+| **P2** | Remove unused Sky130 `xschem/` files, orphaned `mag/` cells, `test/requirements.txt`, and `MIGRATION_PLAN_*.md`; fix `src/project.v` copyright header (`docs.yaml` `pdk` already added) | Small | Clean, maintainable repository |
 | **P2** | Audit the 33 Magic extraction warnings and clean subcell GDS pin labels for strict-port KLayout LVS | Medium | Tightens LVS signoff hygiene |
